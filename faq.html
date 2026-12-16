@@ -18,15 +18,15 @@
 <div class="bg-dots" aria-hidden="true"></div><div class="bg-grain" aria-hidden="true"></div>
 <header class="top light" id="top">
   <a class="brand" href="index.html" aria-label="Owlpact Fitness home"><svg class="" viewBox="0 0 100 132" aria-hidden="true"><path fill="#F4A11D" d="M48 78C40 58 24 44 14 30 8 20 6 10 8 0c3 8 8 13 14 18 13 11 25 27 30 47z"/><path fill="#F4A11D" d="M52 78c8-20 24-34 34-48 6-10 8-20 6-30-3 8-8 13-14 18C65 29 53 45 48 65z"/><circle cx="50" cy="91" r="33" fill="none" stroke="currentColor" stroke-width="13"/></svg>OWLPACT</a>
-  <nav class="nav" id="nav" aria-label="Main"><a href="training.html">Ways to train</a><a href="coaches.html">Coaches</a><a href="stories.html">Results</a><a href="about.html">About</a><a href="contact.html">Visit</a><a class="go" href="free-assessment.html"><span class="l">Book a free assessment</span><span class="s">Book now</span></a><a href="#" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</a></nav>
+  <nav class="nav" id="nav" aria-label="Main"><a href="training.html">Ways to train</a><a href="coaches.html">Coaches</a><a href="stories.html">Results</a><a href="about.html">About</a><a href="contact.html">Visit</a><a class="go" href="free-assessment.html"><span class="l">Book a free assessment</span><span class="s">Book now</span></a><a href="#" class="menu-btn" aria-expanded="false" aria-controls="nav"><i></i>Menu</a></nav>
 </header>
 <main id="main">
 <div class="phero"><div class="bgimgs"><img src="assets/photo/studio-wall.jpg" alt=""><img src="assets/photo/coach-client-mirror.jpg" alt=""><img src="assets/photo/studio-rack.jpg" alt=""></div>
 <div class="center"><div><span class="crumb"><a href="index.html">Owlpact</a> / Questions</span><h1>Questions</h1><p class="sub">Free assessment, prices, training with pain, training over 50 and getting here.</p><p style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0"><a class="btn btn-go" href="free-assessment.html">Book a free assessment</a></p></div></div></div>
 <section class="faqsec"><div class="wrap grid"><h2 class="h h-l rv">Everything people ask us</h2><div class="faq rv"><details><summary>Is the free assessment really free?</summary><p>Yes. It takes about 30 minutes, there is no charge and no obligation. We tell you what we found and which programme we would suggest. You decide later.</p></details><details><summary>I have knee, back or shoulder pain. Can I still train?</summary><p>Most people can, and many of our clients start with pain. We begin with how you move, choose exercises that suit you and build up slowly. We are coaches, not doctors: if you have a recent injury, surgery or a condition under treatment, check with your doctor first and bring any advice they gave you.</p></details><details><summary>I'm over 50 and haven't exercised for years. Is that okay?</summary><p>Yes. We start where you are, with plenty of focus on legs, balance and joints, and build up at a pace that suits you.</p></details><details><summary>What does it cost?</summary><p>Our 12-week programme with the head coach is S$1,458 for 12 sessions (about S$122 a session). The 8-week fat loss programme is S$1,350 for 15 sessions (S$90 a session). Duo training prices are shared at your assessment.</p></details><details><summary>Can I train with a friend or my partner?</summary><p>Yes, with duo training: two people, one coach, one session. It's a good way to stay on track together.</p></details><details><summary>Where are you?</summary><p>249 Jurong East Street 24, #01-102, Singapore 600249, near Jurong East MRT (EW24/NS1).</p></details><details><summary>What should I bring?</summary><p>Comfortable clothes, training shoes and water. If you have scans or a doctor's letter about your pain, bring those too.</p></details></div></div></section>
 </main>
-<div class="closer rv"><img src="assets/photo/studio-rack.jpg" alt="" loading="lazy"><div class="in">
-  <p class="h h-xl">When progress<br>feels personal</p>
+<div class="closer rv"><img src="assets/photo/neon-sign.jpg" alt="" loading="lazy"><div class="in">
+  <p class="h h-xl">Where progress<br>feels personal</p>
   <p style="margin:28px auto 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn btn-go" href="free-assessment.html">Book a free assessment</a><a class="btn" href="https://wa.me/6581568359?text=Hi%20Owlpact%2C%20I%27d%20like%20to%20book%20a%20free%20assessment.">WhatsApp 8156 8359</a></p></div></div>
 <footer class="wrap">
   <div class="foot">
@@ -55,7 +55,7 @@
     if(reduce) return;
     if(train && innerWidth>760){
       var r=train.getBoundingClientRect(), p=Math.min(1,Math.max(0,(vh-r.top)/(r.height+vh)));
-      rows.forEach(function(row,i){ var span=row.scrollWidth-innerWidth+40; var x=i%2? -span*(1-p) : -span*p; row.style.transform='translateX('+x+'px)'; });
+      rows.forEach(function(row){ var span=Math.max(0,row.scrollWidth-innerWidth+60); row.style.transform='translateX('+(-span*p)+'px)'; });
     }
     scat.forEach(function(s){ var r=s.getBoundingClientRect(); s.style.setProperty('--p',(r.top-vh/2).toFixed(0)); });
     if(rev){ var r2=rev.getBoundingClientRect(), q=Math.min(1,Math.max(0,-r2.top/(r2.height-vh))); rev.style.setProperty('--r',(14+q*86)+'%'); rev.style.setProperty('--o',Math.min(1,q*2.2).toFixed(2)); }
@@ -65,8 +65,12 @@
   d.querySelectorAll('[data-slider]').forEach(function(w){
     var s=[].slice.call(w.querySelectorAll('.slide')), c=w.querySelector('.count'), i=0;
     function go(n){ s[i].classList.remove('on'); i=(n+s.length)%s.length; s[i].classList.add('on'); if(c) c.textContent=(i+1)+' / '+s.length; }
-    w.querySelector('.prev').onclick=function(){go(i-1)}; w.querySelector('.next').onclick=function(){go(i+1)};
+    var tm, ms=+w.dataset.auto||0; function auto(){ clearInterval(tm); if(ms&&!reduce) tm=setInterval(function(){go(i+1)},ms); }
+    w.querySelector('.prev').onclick=function(){go(i-1);auto()}; w.querySelector('.next').onclick=function(){go(i+1);auto()};
+    w.addEventListener('mouseenter',function(){clearInterval(tm)}); w.addEventListener('mouseleave',auto); auto();
   });
+  d.querySelectorAll('[data-rot]').forEach(function(w){ var q=[].slice.call(w.querySelectorAll('.q')), i=0; if(reduce||q.length<2) return;
+    setInterval(function(){ q[i].classList.remove('on'); i=(i+1)%q.length; q[i].classList.add('on'); }, +w.dataset.rot); });
   // Strip arrows
   d.querySelectorAll('[data-scroll]').forEach(function(b){ b.addEventListener('click',function(){var el=d.getElementById(b.dataset.target); el.scrollBy({left:(b.dataset.scroll==='next'?1:-1)*el.clientWidth*0.8,behavior:reduce?'auto':'smooth'});}); });
   // Instagram videos play in a pop-up, using Instagram's own player

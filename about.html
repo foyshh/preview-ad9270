@@ -18,7 +18,7 @@
 <div class="bg-dots" aria-hidden="true"></div><div class="bg-grain" aria-hidden="true"></div>
 <header class="top light" id="top">
   <a class="brand" href="index.html" aria-label="Owlpact Fitness home"><svg class="" viewBox="0 0 100 132" aria-hidden="true"><path fill="#F4A11D" d="M48 78C40 58 24 44 14 30 8 20 6 10 8 0c3 8 8 13 14 18 13 11 25 27 30 47z"/><path fill="#F4A11D" d="M52 78c8-20 24-34 34-48 6-10 8-20 6-30-3 8-8 13-14 18C65 29 53 45 48 65z"/><circle cx="50" cy="91" r="33" fill="none" stroke="currentColor" stroke-width="13"/></svg>OWLPACT</a>
-  <nav class="nav" id="nav" aria-label="Main"><a href="training.html">Ways to train</a><a href="coaches.html">Coaches</a><a href="stories.html">Results</a><a href="about.html">About</a><a href="contact.html">Visit</a><a class="go" href="free-assessment.html"><span class="l">Book a free assessment</span><span class="s">Book now</span></a><a href="#" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</a></nav>
+  <nav class="nav" id="nav" aria-label="Main"><a href="training.html">Ways to train</a><a href="coaches.html">Coaches</a><a href="stories.html">Results</a><a href="about.html">About</a><a href="contact.html">Visit</a><a class="go" href="free-assessment.html"><span class="l">Book a free assessment</span><span class="s">Book now</span></a><a href="#" class="menu-btn" aria-expanded="false" aria-controls="nav"><i></i>Menu</a></nav>
 </header>
 <main id="main">
 <div class="phero"><div class="bgimgs"><img src="assets/photo/neon-sign.jpg" alt=""><img src="assets/photo/studio-rack-owl.jpg" alt=""><img src="assets/photo/studio-sign-night.jpg" alt=""></div>
@@ -34,10 +34,10 @@
 <dt>Price</dt><dd>From S$90 a session; 12 sessions with the head coach S$1,458</dd>
 <dt>Start</dt><dd>Free 30-minute assessment, no obligation</dd>
 <dt>Reviews</dt><dd>5.0 from 48 Google reviews</dd>
-<dt>Contact</dt><dd>WhatsApp +65 8156 8359</dd></dl></div><p class="draft-note"><b>Draft note:</b> This short facts box is for Google and AI search (ChatGPT, Google AI answers): plain facts they can quote.</p></div></section>
+<dt>Contact</dt><dd>WhatsApp +65 8156 8359</dd></dl></div></div></section>
 </main>
-<div class="closer rv"><img src="assets/photo/studio-rack.jpg" alt="" loading="lazy"><div class="in">
-  <p class="h h-xl">When progress<br>feels personal</p>
+<div class="closer rv"><img src="assets/photo/neon-sign.jpg" alt="" loading="lazy"><div class="in">
+  <p class="h h-xl">Where progress<br>feels personal</p>
   <p style="margin:28px auto 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn btn-go" href="free-assessment.html">Book a free assessment</a><a class="btn" href="https://wa.me/6581568359?text=Hi%20Owlpact%2C%20I%27d%20like%20to%20book%20a%20free%20assessment.">WhatsApp 8156 8359</a></p></div></div>
 <footer class="wrap">
   <div class="foot">
@@ -66,7 +66,7 @@
     if(reduce) return;
     if(train && innerWidth>760){
       var r=train.getBoundingClientRect(), p=Math.min(1,Math.max(0,(vh-r.top)/(r.height+vh)));
-      rows.forEach(function(row,i){ var span=row.scrollWidth-innerWidth+40; var x=i%2? -span*(1-p) : -span*p; row.style.transform='translateX('+x+'px)'; });
+      rows.forEach(function(row){ var span=Math.max(0,row.scrollWidth-innerWidth+60); row.style.transform='translateX('+(-span*p)+'px)'; });
     }
     scat.forEach(function(s){ var r=s.getBoundingClientRect(); s.style.setProperty('--p',(r.top-vh/2).toFixed(0)); });
     if(rev){ var r2=rev.getBoundingClientRect(), q=Math.min(1,Math.max(0,-r2.top/(r2.height-vh))); rev.style.setProperty('--r',(14+q*86)+'%'); rev.style.setProperty('--o',Math.min(1,q*2.2).toFixed(2)); }
@@ -76,8 +76,12 @@
   d.querySelectorAll('[data-slider]').forEach(function(w){
     var s=[].slice.call(w.querySelectorAll('.slide')), c=w.querySelector('.count'), i=0;
     function go(n){ s[i].classList.remove('on'); i=(n+s.length)%s.length; s[i].classList.add('on'); if(c) c.textContent=(i+1)+' / '+s.length; }
-    w.querySelector('.prev').onclick=function(){go(i-1)}; w.querySelector('.next').onclick=function(){go(i+1)};
+    var tm, ms=+w.dataset.auto||0; function auto(){ clearInterval(tm); if(ms&&!reduce) tm=setInterval(function(){go(i+1)},ms); }
+    w.querySelector('.prev').onclick=function(){go(i-1);auto()}; w.querySelector('.next').onclick=function(){go(i+1);auto()};
+    w.addEventListener('mouseenter',function(){clearInterval(tm)}); w.addEventListener('mouseleave',auto); auto();
   });
+  d.querySelectorAll('[data-rot]').forEach(function(w){ var q=[].slice.call(w.querySelectorAll('.q')), i=0; if(reduce||q.length<2) return;
+    setInterval(function(){ q[i].classList.remove('on'); i=(i+1)%q.length; q[i].classList.add('on'); }, +w.dataset.rot); });
   // Strip arrows
   d.querySelectorAll('[data-scroll]').forEach(function(b){ b.addEventListener('click',function(){var el=d.getElementById(b.dataset.target); el.scrollBy({left:(b.dataset.scroll==='next'?1:-1)*el.clientWidth*0.8,behavior:reduce?'auto':'smooth'});}); });
   // Instagram videos play in a pop-up, using Instagram's own player
