@@ -72,9 +72,11 @@
   function setSound(on){ S.on=on; try{localStorage.setItem('owl_sound',on?'on':'off')}catch(e){} if(sb){ sb.classList.toggle('on',on); sb.setAttribute('aria-pressed',on); sb.querySelector('.t').textContent=on?'Sound on':'Sound off'; } if(on) startMusic(); else stopMusic(); }
   var pref='on'; try{pref=localStorage.getItem('owl_sound')||'on'}catch(e){}
   if(sb){ sb.addEventListener('click',function(e){ e.stopPropagation(); setSound(!S.on); if(S.on) blip('click'); }); }
-  if(!STATIC && pref!=='off'){ // browsers only allow sound after the first click or key press
-    var first=function(){ d.removeEventListener('pointerdown',first,true); d.removeEventListener('keydown',first,true); if(!S.on) setSound(true); };
-    d.addEventListener('pointerdown',first,true); d.addEventListener('keydown',first,true);
+  if(!STATIC && pref!=='off'){ // try right away; if the browser holds sound back, start on the first touch, click or key
+    try{ setSound(true); }catch(e){}
+    var evs=['pointerdown','touchstart','mousedown','keydown','click'];
+    var first=function(){ if(S.ctx && S.ctx.state!=='running') S.ctx.resume(); if(!S.on) setSound(true); if(S.ctx && S.ctx.state==='running') evs.forEach(function(ev){ d.removeEventListener(ev,first,true); }); };
+    evs.forEach(function(ev){ d.addEventListener(ev,first,true); });
   }
   var lastHover=0;
   d.addEventListener('mouseover',function(e){ var a=e.target.closest&&e.target.closest('a,button,.topic'); if(a && Date.now()-lastHover>70){ lastHover=Date.now(); blip('hover'); } });
@@ -188,7 +190,7 @@
     if(!src.landing) src.landing=location.pathname; sessionStorage.setItem('owl_src',JSON.stringify(src));
     $$('form[data-src]').forEach(function(f){ Object.keys(src).forEach(function(k){ var i=f.querySelector('[name="'+k+'"]'); if(i) i.value=src[k]; }); });
     var g=qs.get('goal'); if(g){ var box=$('input[name="goal"][data-slug="'+g+'"]'); if(box) box.checked=true; }
-    if(qs.get('for')==='duo'){ var du=$('input[name="who"][value^="Me and"]'); if(du) du.checked=true; }
+    if(qs.get('for')==='duo'){ var du=$('input[name="who"][value^="Me and"]'); if(du) du.checked=true; } var st=qs.get('start'); if(st){ var sb2=$('input[name="start"][value="'+st+'"]'); if(sb2) sb2.checked=true; }
   }catch(e){}
   $$('form[data-goals]').forEach(function(f){ f.addEventListener('submit',function(e){ if(!f.querySelector('input[name="goal"]:checked')){ e.preventDefault(); var er=f.querySelector('.err'); er.classList.add('show'); er.scrollIntoView({block:'center'}); } }); });
 })();
@@ -202,3 +204,31 @@
   function f(){ b.classList.toggle('show', scrollY>window.innerHeight*0.8); }
   addEventListener('scroll',f,{passive:true}); f();
   b.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); }); })();
+/* Programme quiz: 3 questions, then a suggestion and a pre-filled booking link */
+(function(){ var box=document.getElementById('quiz'); if(!box) return;
+  var steps=[].slice.call(box.querySelectorAll('.qs')), res=box.querySelector('.qres'), back=box.querySelector('.qback'), bar=box.querySelector('.qbar i'), num=box.querySelector('.qstep b'), ans={}, i=0, opener=null;
+  var P={
+    'pain-and-injury':{t:'12-week programme with Jay',p:'S$1,458 for 12 sessions (about S$122 each)',w:'Jay coaches most of our clients with knee, back and shoulder pain. We start with what you can do comfortably, then build strength.',l:'pain-and-injury.html',n:'Training with pain'},
+    'fat-loss':{t:'8-week fat loss with Tariq',p:'S$1,350 for 15 sessions (S$90 each)',w:'Strength training plus a food plan built around what you already eat, with weekly check-ins.',l:'fat-loss.html',n:'Fat loss'},
+    'muscle':{t:'8-week programme with Tariq',p:'S$1,350 for 15 sessions (S$90 each)',w:'Tariq coaches physique and muscle building, with a plan that changes every week as you get stronger.',l:'training.html#personal',n:'Personal training'},
+    'strength-over-50':{t:'12-week programme with Jay',p:'S$1,458 for 12 sessions (about S$122 each)',w:'Legs, hips, back and balance, at a pace your joints are happy with.',l:'strength-over-50.html',n:'Strength over 50'},
+    'postnatal':{t:'12-week programme with Jay',p:'S$1,458 for 12 sessions (about S$122 each)',w:'Jay is certified in postnatal exercise. We rebuild your core and strength step by step, once your doctor has cleared you.',l:'training.html#postnatal',n:'Postnatal training'},
+    'mobility':{t:'12-week programme with Jay',p:'S$1,458 for 12 sessions (about S$122 each)',w:'Mobility work for stiff shoulders, backs and hips, built into strength sessions so it lasts.',l:'training.html#mobility',n:'Mobility'}
+  };
+  function show(k){ i=k; steps.forEach(function(s,j){ s.hidden=j!==k; }); res.hidden=true; back.hidden=k===0; num.textContent=k+1; bar.style.width=(k/steps.length*100)+'%'; var b=steps[k].querySelector('button'); if(b) b.focus(); }
+  function result(){
+    var g=P[ans.goal]||P['pain-and-injury'], duo=ans.who==='duo';
+    var title=duo?'Duo training':g.t, price=duo?'Duo price shared at your free assessment':g.p, why=duo?'Two people, one coach, and a plan for each of you. '+g.w:g.w;
+    var url='free-assessment.html?goal='+encodeURIComponent(ans.goal)+(duo?'&for=duo':'')+(ans.start?'&start='+encodeURIComponent(ans.start):'');
+    res.innerHTML='<p class="k">We\'d suggest</p><h2 class="h h-m">'+title+'</h2><p class="why">'+why+'</p><p class="pr">'+price+'. Every programme starts with a free 30-minute assessment.</p><div class="row"><a class="btn btn-go" href="'+url+'">Book a free assessment</a><a class="btn" href="'+g.l+'">'+(duo?'About duo training':'More on '+g.n.toLowerCase())+'</a></div>';
+    if(duo) res.querySelector('.row a:last-child').href='training.html#duo';
+    steps.forEach(function(s){ s.hidden=true; }); res.hidden=false; back.hidden=false; bar.style.width='100%'; num.parentNode.textContent='Your suggestion'; }
+  box.addEventListener('click',function(e){ var b=e.target.closest('.qopts button'); if(b){ var k=b.closest('.qs').dataset.k; ans[k]=b.dataset.v; if(i<steps.length-1) show(i+1); else result(); } if(e.target===box) close(); });
+  back.addEventListener('click',function(){ if(!res.hidden){ resetStep(); show(steps.length-1); } else if(i>0) show(i-1); });
+  function resetStep(){ var t=box.querySelector('.qtop span'); t.innerHTML='Question <b>1</b> of '+steps.length; num=t.querySelector('b'); }
+  function open(e){ if(e) e.preventDefault(); opener=document.activeElement; ans={}; resetStep(); box.hidden=false; document.body.style.overflow='hidden'; show(0); }
+  function close(){ box.hidden=true; document.body.style.overflow=''; if(opener&&opener.focus) opener.focus(); }
+  box.querySelector('.qx').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) close(); });
+  [].slice.call(document.querySelectorAll('[data-quiz]')).forEach(function(b){ b.addEventListener('click',open); });
+})();

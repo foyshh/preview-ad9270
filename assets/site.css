@@ -552,3 +552,35 @@ p{margin:0 0 1em;max-width:62ch}
 .onerev .wrap{max-width:900px;text-align:center}
 .onerev blockquote{margin:10px 0 14px;font-family:var(--disp);text-transform:uppercase;font-size:clamp(28px,3.4vw,48px);line-height:1.02}
 .onerev .who{color:var(--stone);margin:0}
+
+/* ===== v4.4 ===== */
+/* Smaller hero video card and review, review sits above the WhatsApp button */
+.vcard{padding:5px 12px 5px 5px;font-size:12.5px;gap:10px;bottom:16px}
+.vcard img{width:40px;height:54px}
+.hrev{width:min(290px,25vw);padding:12px 14px;bottom:74px}
+.hrev .r{font-size:12px;margin-bottom:6px}.hrev .r b{font-size:15px}
+.hrev blockquote{font-size:13px;line-height:1.4}
+.hrev figcaption{font-size:11px;margin-top:6px}
+
+/* Programme quiz */
+.quiz{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+.quiz[hidden]{display:none}
+.qbox{background:#fff;width:min(620px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:12px;padding:clamp(20px,3vw,34px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--stone)}
+.qx{background:none;border:0;font:600 13px var(--font);cursor:pointer;text-decoration:underline;padding:4px}
+.qbar{height:3px;background:#ecece7;border-radius:3px;margin:12px 0 22px}
+.qbar i{display:block;height:100%;width:0;background:var(--amber);border-radius:3px;transition:width .35s}
+.qs h2{margin:0 0 16px}
+.qopts{display:grid;gap:8px}
+.qopts button{text-align:left;font:500 16px var(--font);padding:14px 16px;border:1.5px solid #dcdcd6;background:#fff;border-radius:var(--rad);cursor:pointer;transition:border-color .2s,background .2s}
+.qopts button:hover,.qopts button:focus-visible{border-color:#000;background:var(--soft)}
+.qback{margin-top:14px;background:none;border:0;font:600 14px var(--font);cursor:pointer;padding:4px 0}
+.qres .k{font-size:13px;color:var(--stone);margin:0 0 6px}
+.qres h2{margin:0 0 10px}
+.qres .why{margin:0 0 14px}
+.qres .pr{background:var(--soft);border-radius:var(--rad);padding:12px 14px;margin:0 0 16px;font-size:15px}
+.qres .row{display:flex;gap:8px;flex-wrap:wrap}
+.quizcta{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--soft);border-radius:var(--rad);padding:16px 18px;margin-bottom:14px}
+.quizcta b{display:block;margin-bottom:2px}.quizcta span{font-size:14px;color:var(--stone)}
+@media (max-width:600px){.quizcta{flex-direction:column;align-items:flex-start}}
+.vcard{bottom:68px}
