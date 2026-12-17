@@ -20,7 +20,7 @@ p{margin:0 0 1em;max-width:62ch}
 
 /* Background: a fine dot grid that drifts in slow circles */
 .bg-dots{position:fixed;inset:-80px;pointer-events:none;z-index:-1;
-  background-image:radial-gradient(rgba(0,0,0,.13) 1px,transparent 1.5px);background-size:24px 24px;
+  background-image:radial-gradient(rgba(0,0,0,.24) 1.1px,transparent 1.6px);background-size:24px 24px;
   animation:orbit 22s linear infinite}
 @keyframes orbit{from{transform:rotate(0deg) translateX(40px) rotate(0deg)}to{transform:rotate(360deg) translateX(40px) rotate(-360deg)}}
 
@@ -518,3 +518,37 @@ p{margin:0 0 1em;max-width:62ch}
 .faq-jump a{border:1.5px solid #000;border-radius:999px;padding:7px 14px;font-size:14px;text-decoration:none;color:#000}
 .faq-jump a:hover{background:#000;color:#fff}
 .faq-cat.hide,.faq-cat details.hide{display:none}
+
+/* ===== v4.3 ===== */
+/* Ways to train, screen 1: Personal and Duo fill the screen */
+.ways2{height:100vh;min-height:560px;display:flex;flex-direction:column;gap:12px;padding:calc(var(--hdr) + 14px) var(--gut) 3vh}
+.ways2 .head,.pin .head{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.ways2 .head p,.pin .head p{margin:0;color:var(--stone);font-size:15px}
+.ways2 .two{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ways2 .tcard{height:100%}
+.ways2 .tcard img{object-position:50% 35%}
+.ways2 .tcard .in{padding:22px 24px}
+.ways2 .tcard h3{font-size:clamp(40px,6vh,72px)}
+@media (max-width:760px){.ways2{height:auto;min-height:0;padding:50px var(--gut) 10px}.ways2 .two{grid-template-columns:1fr}.ways2 .tcard{aspect-ratio:4/5;height:auto}.ways2 .head p{display:none}}
+/* Ways to train, screen 2: the row slides while the page holds still */
+.pin .stick{padding:calc(var(--hdr) + 14px) 0 3vh;gap:12px}
+.pin .track{height:calc(100vh - var(--hdr) - 130px)}
+.pin .track .tcard{aspect-ratio:3/4}
+
+/* Intro: shorter */
+.intro{padding:clamp(36px,6vh,70px) 0}
+.intro .grid{height:min(56vh,470px)}
+
+/* OWLPACT under the hero: the whole word, dotted, lighter */
+.bigword{font-size:22.4vw;transform:none!important;overflow:visible;color:#000;opacity:.5;margin:5vh 0 0;
+  background:radial-gradient(currentColor 1.5px,transparent 2.1px) 0 0/8px 8px;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* Back-to-top button next to the sound button */
+.totop{position:fixed;left:62px;bottom:16px;z-index:90;width:40px;height:40px;border:0;border-radius:var(--rad);background:rgba(0,0,0,.82);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.totop svg{width:18px;height:18px}
+.totop.show{opacity:1;pointer-events:auto}
+
+/* One review on goal pages */
+.onerev .wrap{max-width:900px;text-align:center}
+.onerev blockquote{margin:10px 0 14px;font-family:var(--disp);text-transform:uppercase;font-size:clamp(28px,3.4vw,48px);line-height:1.02}
+.onerev .who{color:var(--stone);margin:0}

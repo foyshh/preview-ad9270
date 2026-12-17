@@ -197,3 +197,8 @@
   q.addEventListener('input',function(){ var v=q.value.trim().toLowerCase(), any=false;
     document.querySelectorAll('.faq-cat').forEach(function(c){ var shown=0; c.querySelectorAll('details').forEach(function(d){ var m=!v||d.textContent.toLowerCase().indexOf(v)>-1; d.classList.toggle('hide',!m); if(m) shown++; if(v&&m) d.open=true; }); c.classList.toggle('hide',!shown); if(shown) any=true; });
     if(none) none.classList.toggle('show',!any); }); })();
+/* Back to top */
+(function(){ var b=document.querySelector('.totop'); if(!b) return;
+  function f(){ b.classList.toggle('show', scrollY>window.innerHeight*0.8); }
+  addEventListener('scroll',f,{passive:true}); f();
+  b.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); }); })();
