@@ -592,3 +592,41 @@ p{margin:0 0 1em;max-width:62ch}
 .swap .w.on{transform:none}
 .swap .w.out{transform:translateY(-105%)}
 .static .swap .w:not(.on){display:none}
+
+/* ===== v4.6: quieter type. Headings in the body family, normal case, medium-bold.
+   The heavy display face stays only for the logo moments: loader, dotted OWLPACT, footer word, page ghost words. ===== */
+:root{--head:"Schibsted Grotesk", system-ui, sans-serif}
+.h,.menu .big a,.hero h1,.tcard h3,.stats b,.coach2 b,.step h3,.qfill blockquote,.clist a b,.slide blockquote,.price .amt,.pcard h3,.phero h1,.way h2,.form legend,.topic b,.blog-grid .pcard.lead h2,.post h1,.post .body h2,.post .cta h2,.onerev blockquote,.faq summary::after{
+  font-family:var(--head);text-transform:none;font-weight:600;letter-spacing:-.025em}
+.h{line-height:1.05}
+.h-xl{font-size:clamp(40px,5vw,80px)}
+.h-l{font-size:clamp(30px,3.2vw,52px)}
+.h-m{font-size:clamp(22px,1.9vw,30px)}
+.hero h1{font-size:clamp(40px,min(5.6vw,10vh),92px);line-height:1;letter-spacing:-.035em;font-weight:600}
+.swap{height:1em;line-height:1}
+.phero h1{font-size:clamp(38px,min(5vw,9vh),80px);line-height:1.02;letter-spacing:-.035em}
+.tcard h3{font-size:clamp(20px,2.8vh,28px);line-height:1.1}
+.ways2 .tcard h3{font-size:clamp(28px,4vh,44px)}
+.pin .track .tcard h3{font-size:clamp(20px,2.8vh,28px)}
+.stats b{font-size:40px;line-height:1}
+.coach2 b{font-size:clamp(22px,2vw,30px);line-height:1.1}
+.step h3{font-size:19px;line-height:1.2}
+.qfill blockquote{font-size:clamp(26px,min(3.2vw,5.6vh),50px);line-height:1.18;font-weight:600;max-width:30ch}
+.slide blockquote{font-size:clamp(22px,2vw,32px);line-height:1.25;font-weight:500}
+.onerev blockquote{font-size:clamp(22px,2.2vw,32px);line-height:1.25;font-weight:500}
+.clist a b{font-size:24px;line-height:1.15}
+.price .amt{font-size:42px;letter-spacing:-.03em}
+.pcard h3{font-size:19px;line-height:1.25}
+.way h2{font-size:22px;line-height:1.15}
+.form legend{font-size:19px}
+.topic b{font-size:19px;line-height:1.2}
+.blog-grid .pcard.lead h2{font-size:clamp(24px,2.4vw,36px);line-height:1.15}
+.post h1{font-size:clamp(34px,4vw,58px);line-height:1.08}
+.post .body h2{font-size:26px;line-height:1.2}
+.post .cta h2{font-size:26px}
+.menu .big a{font-size:clamp(26px,4.2vh,42px);line-height:1.2}
+.faq summary::after{font-weight:400;font-size:24px}
+.reveal .say .h{font-size:clamp(34px,4.4vw,68px)}
+.closer .h{font-size:clamp(34px,4.4vw,68px)}
+/* the brand name in the header stays bold but calmer */
+.brand span{font-family:var(--head);font-weight:700;font-size:20px;letter-spacing:.06em}
