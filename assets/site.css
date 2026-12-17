@@ -462,3 +462,59 @@ p{margin:0 0 1em;max-width:62ch}
 /* Static mode (?static) for screenshots */
 .static .bg-dots,.static .float{animation:none}
 @media (max-width:760px){.pin .head p{display:none}}
+
+/* ===== v4.2 (17 Dec 2026): calmer, slightly rounded, logo, glass hero cards ===== */
+:root{--rad:8px}
+.btn,.pill,.nav a.go,.tcard,.card,.introcard,.step,.price,.gympics img,.coach2 a,.way,.pcard,.mapbox,.info,.closer,.facts-box,.form,.chips span,.search,.topic,.ask,.menu,.dd .list,.trio img,.igstrip a,.igstrip img,.rgrid figure,.split .checks li,.duo .img,.duo .img img,.faq-cat,.post .hero-img,.post .callout,.post .cta,.field input,.field textarea,.stack figure,.vcard,.hrev,.wa,.sound,.phero .pc .card,.cfloat .card{border-radius:var(--rad)}
+.tcard,.introcard,.step,.price,.coach2 a,.way,.pcard,.mapbox,.info,.closer,.igstrip a,.duo .img,.post .hero-img,.card{overflow:hidden}
+.step img,.pcard img{border-radius:0}
+
+/* Logo + name in the header */
+.brand{display:flex;align-items:center;gap:8px}
+.brand svg{width:22px;height:29px;flex:none}
+.brand svg .ring{stroke:currentColor}
+
+/* Hero review and video card: see-through glass, as in v3 */
+.vcard,.hrev{background:rgba(255,255,255,.12);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18)}
+.hrev figcaption{color:rgba(255,255,255,.75)}
+.vcard img{border-radius:5px}
+
+/* Ways to train: taller cards that still fit a laptop screen */
+.pin .stick{justify-content:flex-start;padding:calc(var(--hdr) + 10px) 0 2vh;gap:10px}
+.pin .head{margin:0}
+.pin .fixed{height:calc((100vh - var(--hdr) - 130px)*.44)}
+.pin .track{height:calc((100vh - var(--hdr) - 130px)*.56)}
+.pin .track .tcard{aspect-ratio:3/4}
+
+/* Fat loss review on a light background */
+.qfill.light{background:var(--soft);color:#000}
+.qfill.light blockquote span{color:#d3d3cd}
+.qfill.light blockquote span.lit{color:#000}
+.qfill.light .who{color:var(--stone)}
+.qfill.light .stack figure{box-shadow:0 24px 50px rgba(0,0,0,.22)}
+
+/* Coaches on the home page: whole photo, name underneath */
+.coach2{grid-template-columns:repeat(2,minmax(0,360px));gap:16px}
+.coach2 a{display:block;height:auto;background:#000}
+.coach2 img{aspect-ratio:4/5;height:auto;object-position:50% 0}
+.coach2 .meta{padding:16px 18px 18px;color:#fff;font-size:15px}
+.coach2 b{font-size:34px;margin-bottom:4px}
+.coach2 span{color:#e6e6e1}
+
+/* Minimal sound button + WhatsApp button */
+.sound{left:16px;right:auto;bottom:16px;width:40px;height:40px;padding:0;justify-content:center;border:0;background:rgba(0,0,0,.82)}
+.sound .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sound .eq{height:14px}.sound .eq i{width:2px;background:#fff}
+.sound:not(.on) .eq i{opacity:.5}
+.wa{position:fixed;right:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:8px;background:#25D366;color:#000;text-decoration:none;font:600 14px var(--font);padding:11px 16px 11px 13px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.wa svg{width:20px;height:20px}
+@media (max-width:760px){.wa span{display:none}.wa{padding:11px}}
+
+/* Full FAQ page: every question visible, grouped by topic */
+.faq-cat{background:var(--soft);padding:clamp(20px,2.4vw,32px);margin-bottom:14px}
+.faq-cat h2{margin:0 0 10px}
+.faq-cat .faq details{border-color:#d9d9d3}
+.faq-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 26px}
+.faq-jump a{border:1.5px solid #000;border-radius:999px;padding:7px 14px;font-size:14px;text-decoration:none;color:#000}
+.faq-jump a:hover{background:#000;color:#fff}
+.faq-cat.hide,.faq-cat details.hide{display:none}
