@@ -93,14 +93,37 @@
       body.classList.add('lock'); ld.querySelector('.skipl').onclick=done;
       fontsReady.then(function(){
         var cv=ld.querySelector('canvas'), dpr=Math.min(2,devicePixelRatio||1), W=innerWidth, H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; var x=cv.getContext('2d'); x.scale(dpr,dpr);
-        var gap=Math.max(7,Math.round(W/150)), bw=Math.min(W*0.8,1100), bh=bw*0.34, ox=(W-bw)/2, oy=(H-bh)/2;
-        var pts=dotPoints(['OWLPACT'],Math.round(bw),Math.round(bh),gap,'Anton').map(function(p){ return {tx:p[0]+ox,ty:p[1]+oy,x:Math.random()*W,y:Math.random()*H,dl:Math.random()*0.5}; });
-        var t0=performance.now(), dur=1500;
+        var gap=Math.max(7,Math.round(W/150)), bw=Math.round(Math.min(W*0.8,1100)), bh=Math.round(bw*0.34), ox=(W-bw)/2, oy=(H-bh)/2;
+        // OWLPACT first; after a pause the OWL turns into IM, so it reads IMPACT, and the word re-centres.
+        var size=Math.min(bh*0.92, bw/7*1.55), font=size+'px Anton';
+        var mc=d.createElement('canvas').getContext('2d'); mc.font=font;
+        var wOWL=mc.measureText('OWL').width, wIM=mc.measureText('IM').width, wPACT=mc.measureText('PACT').width;
+        var start1=(bw-wOWL-wPACT)/2, pactX=start1+wOWL;
+        var shift=Math.round((((bw-wIM-wPACT)/2+wIM)-pactX)/gap)*gap;
+        function sample(draws){ var c=d.createElement('canvas'); c.width=bw; c.height=bh; var g=c.getContext('2d'); g.fillStyle='#fff'; g.textBaseline='middle'; g.textAlign='left'; g.font=font;
+          draws.forEach(function(t){ g.fillText(t[0],t[1],bh/2); }); var data=g.getImageData(0,0,bw,bh).data, out=[];
+          for(var yy=Math.floor(gap/2); yy<bh; yy+=gap) for(var xx=Math.floor(gap/2); xx<bw; xx+=gap){ if(data[(yy*bw+xx)*4+3]>130) out.push([xx,yy]); } return out; }
+        var owl=sample([['OWL',start1]]), pact=sample([['PACT',pactX]]), im=sample([['IM',pactX+shift-wIM]]);
+        function dot(p,dl){ return {x:Math.random()*W,y:Math.random()*H,tx:p[0]+ox,ty:p[1]+oy,dl:dl}; }
+        var pts=[];
+        pact.forEach(function(p){ var o=dot(p,Math.random()*0.5); o.mx=o.tx+shift; o.my=o.ty; pts.push(o); });
+        var n=Math.max(owl.length,im.length);
+        for(var i=0;i<n;i++){ var f=owl[i%owl.length], to=im[Math.floor(i*im.length/n)]; var o=dot(f,Math.random()*0.5); o.mx=to[0]+ox; o.my=to[1]+oy; o.md=Math.random()*0.35; o.extra=i>=owl.length; pts.push(o); }
+        var t0=performance.now(), A=1500, HOLD1=900, M=900, HOLD2=1100, morphed=false;
         (function tick(now){
-          var t=(now-t0)/dur; x.clearRect(0,0,W,H); x.fillStyle='#fff';
-          pts.forEach(function(p){ var k=clamp((t-p.dl)/(1-0.5),0,1), e=1-Math.pow(1-k,3); var px=p.x+(p.tx-p.x)*e, py=p.y+(p.ty-p.y)*e; x.beginPath(); x.arc(px,py,gap*0.34,0,7); x.fill(); });
-          x.fillStyle='rgba(255,255,255,'+clamp((t-1)*2,0,1)+')'; x.font='500 14px Schibsted Grotesk, sans-serif'; x.textAlign='center'; x.fillText('Personal training studio · Jurong East', W/2, oy+bh+40);
-          if(t<1.75) requestAnimationFrame(tick); else done();
+          var ms=now-t0, t=ms/A; x.clearRect(0,0,W,H); x.fillStyle='#fff';
+          var mk=clamp((ms-A-HOLD1)/M,0,1);
+          if(mk>0 && !morphed){ morphed=true; blip('whoosh'); }
+          pts.forEach(function(p){
+            var k=clamp((t-p.dl)/(1-0.5),0,1), e=1-Math.pow(1-k,3);
+            var px=p.x+(p.tx-p.x)*e, py=p.y+(p.ty-p.y)*e;
+            var q=clamp((mk-(p.md||0))/(1-(p.md||0)),0,1), qe=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;
+            px+=(p.mx-p.tx)*qe; py+=(p.my-p.ty)*qe - Math.sin(Math.PI*qe)*(p.md!==undefined?gap*3:0);
+            if(p.extra && mk===0) return;
+            x.beginPath(); x.arc(px,py,gap*0.34,0,7); x.fill(); });
+          var sub=clamp((ms-A-HOLD1-M)/400,0,1);
+          x.fillStyle='rgba(255,255,255,'+sub+')'; x.font='500 14px Schibsted Grotesk, sans-serif'; x.textAlign='center'; x.fillText('Personal training studio · Jurong East', W/2, oy+bh+40);
+          if(ms<A+HOLD1+M+HOLD2) requestAnimationFrame(tick); else done();
         })(t0);
       });
     }
@@ -232,3 +255,14 @@
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden) close(); });
   [].slice.call(document.querySelectorAll('[data-quiz]')).forEach(function(b){ b.addEventListener('click',open); });
 })();
+/* Hero headline word swap */
+(function(){ var sw=document.querySelector('[data-swap]'); if(!sw) return;
+  var ws=[].slice.call(sw.querySelectorAll('.w')), i=0;
+  function fit(){ sw.style.width=ws[i].scrollWidth+'px'; }
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit); addEventListener('resize',fit);
+  if(document.documentElement.classList.contains('static')||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function(){ var cur=ws[i]; i=(i+1)%ws.length; var nx=ws[i];
+    cur.classList.remove('on'); cur.classList.add('out');
+    nx.style.transition='none'; nx.classList.remove('out'); void nx.offsetWidth; nx.style.transition=''; nx.classList.add('on'); fit();
+    setTimeout(function(){ cur.style.transition='none'; cur.classList.remove('out'); void cur.offsetWidth; cur.style.transition=''; },750);
+  },2600); })();

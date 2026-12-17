@@ -584,3 +584,11 @@ p{margin:0 0 1em;max-width:62ch}
 .quizcta b{display:block;margin-bottom:2px}.quizcta span{font-size:14px;color:var(--stone)}
 @media (max-width:600px){.quizcta{flex-direction:column;align-items:flex-start}}
 .vcard{bottom:68px}
+
+/* Hero headline: the last word swipes up through a few words */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.swap{display:inline-grid;vertical-align:top;overflow:hidden;text-align:left;transition:width .6s cubic-bezier(.7,0,.2,1);height:.9em;line-height:.9}
+.swap .w{grid-area:1/1;white-space:nowrap;transform:translateY(105%);transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.swap .w.on{transform:none}
+.swap .w.out{transform:translateY(-105%)}
+.static .swap .w:not(.on){display:none}
