@@ -1,0 +1,249 @@
+/* Owlpact Fitness: light, bold, brand-first. Draft v1, 16 Dec 2026 */
+:root{
+  --chalk:#EDEEEA;      /* page: gym chalk / concrete */
+  --paper:#FFFFFF;
+  --ink:#000000;        /* brand black */
+  --stone:#585B55;      /* secondary text, 6.3:1 on chalk */
+  --line:#C9CBC4;
+  --amber:#F4A11D;      /* owl horns */
+  --amber-deep:#B86E00; /* amber text on light */
+  --teal:#14A9BA;       /* recovery, from the Family mark */
+  --display:"Big Shoulders Display", "Arial Narrow", sans-serif;
+  --body:"Instrument Sans", system-ui, sans-serif;
+  --gut:clamp(16px,3vw,40px);
+  --max:1440px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--chalk);color:var(--ink);font:400 18px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0 0 1em;max-width:62ch}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:99}
+.skip:focus{left:8px}
+
+/* Display type: condensed, heavy, uppercase. Used big, never as a label. */
+.d{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.01em;margin:0}
+.d-xl{font-size:clamp(64px,12vw,200px)}
+.d-l{font-size:clamp(48px,7.5vw,120px)}
+.d-m{font-size:clamp(36px,4.6vw,72px)}
+.d-s{font-size:clamp(28px,2.6vw,40px);line-height:.95}
+.lede{font-size:clamp(19px,1.6vw,23px);line-height:1.45;max-width:46ch}
+.muted{color:var(--stone)}
+.small{font-size:15px}
+
+/* Buttons: pills, like the Fitlab nav, filled amber for the one main action */
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 24px;font:600 17px/1 var(--body);text-decoration:none;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--ink);color:#fff}
+.btn-go{background:var(--amber);border-color:var(--amber);color:#000}
+.btn-go:hover{background:#000;border-color:#000;color:var(--amber)}
+.btn-wa{background:#000;color:#fff;border-color:#000}
+.btn-wa:hover{background:var(--teal);border-color:var(--teal)}
+.pill{display:inline-block;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;background:var(--paper);color:#000;text-decoration:none}
+
+/* Header */
+.top{isolation:isolate;position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px var(--gut);pointer-events:none}
+.top > *{pointer-events:auto}
+.top::before{content:"";position:absolute;inset:0;background:var(--chalk);border-bottom:1px solid var(--line);opacity:0;transition:opacity .25s;z-index:-1}
+.top.solid::before,.inner .top::before{opacity:1}
+.top .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:900 26px/1 var(--display);letter-spacing:.01em;text-transform:uppercase;opacity:0;transition:opacity .25s}
+.top.solid .brand,.inner .top .brand{opacity:1}
+.top .brand svg{width:30px;height:30px}
+.nav{display:flex;gap:8px;align-items:center}
+.nav a{background:var(--paper);border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 0 0 1px var(--line)}
+.nav a:hover{background:#000;color:#fff}
+.nav a.go{background:var(--amber);box-shadow:none}
+.nav a.go:hover{background:#000;color:var(--amber)}
+.menu-btn{display:none}
+.nav .s{display:none}
+.nav a{white-space:nowrap}
+@media (max-width:900px){
+  .nav a:not(.go):not(.menu-btn){display:none}
+  .menu-btn{display:inline-flex!important}
+  .nav .l{display:none}.nav .s{display:inline}
+  .home .hero{padding-top:72px}
+  .nav.open .l{display:inline}.nav.open .s{display:none}
+  .nav.open{position:fixed;inset:64px 12px auto 12px;flex-direction:column;align-items:stretch;background:var(--paper);padding:12px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+  .nav.open a{display:block!important;box-shadow:none;font-size:18px}
+}
+
+/* HERO: giant wordmark (Sainz), coach line-up below. Light page, dark portraits. */
+.hero{padding-top:12px}
+.mark{width:100%;padding:0 var(--gut);transform-origin:50% 0;will-change:transform;overflow:hidden}
+.mark .word{font:900 22vw/.78 var(--display);letter-spacing:-.01em;text-transform:uppercase;display:flex;align-items:flex-end;gap:.02em;white-space:nowrap;width:max-content;padding-top:.1em}
+.mark .o{width:1.01em;height:1.33em;flex:none}
+.hero-sub{display:grid;grid-template-columns:1.2fr 1fr auto;gap:24px;align-items:end;padding:22px var(--gut) 18px}
+.hero-sub h1{font:600 clamp(18px,1.5vw,22px)/1.35 var(--body);margin:0;max-width:34ch}
+.hero-sub .tag{font:900 clamp(30px,3vw,48px)/.9 var(--display);text-transform:uppercase}
+.rating{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.rating b{font:900 40px/1 var(--display)}
+.stars{color:var(--amber);letter-spacing:2px}
+.lineup{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;height:min(68vh,720px);min-height:420px}
+.lineup figure{position:relative;margin:0;overflow:hidden;background:#000}
+.lineup img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.lineup figcaption{position:absolute;left:12px;right:12px;bottom:12px;color:#fff;font-size:14px;line-height:1.3}
+.lineup figcaption b{display:block;font:900 clamp(22px,2vw,32px)/.95 var(--display);text-transform:uppercase}
+.lineup .lead{grid-column:span 1}
+@media (max-width:900px){
+  .hero-sub{grid-template-columns:1fr}
+  .lineup{grid-template-columns:repeat(5,72vw);overflow-x:auto;scroll-snap-type:x mandatory;height:70vh}
+  .lineup figure{scroll-snap-align:start}
+}
+
+/* Placeholder coach: honest, but in the same photo series */
+.ph{background:#0b0b0b}
+.ph svg{width:100%;height:100%}
+.ph-tag{position:absolute;top:12px;left:12px;background:var(--amber);color:#000;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+
+/* Sections */
+section{padding:clamp(64px,9vw,140px) 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+
+/* Brand statement with floating photos (Sainz chapter text) */
+.statement .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.statement .pics{position:relative;min-height:600px}
+.statement{position:relative}
+.statement .d{font-size:clamp(40px,5.6vw,92px);line-height:.92;max-width:16ch;position:relative;z-index:2}
+.statement .float{position:absolute;z-index:1;margin:0;width:68%}
+.statement .f1{right:0;top:0}
+.statement .f2{left:0;bottom:0;width:62%;border:8px solid var(--chalk)}
+.statement .f1 img,.statement .f2 img{border-radius:4px;width:100%;object-fit:cover}
+.statement .f1 img{aspect-ratio:1/1}
+.statement .f2 img{aspect-ratio:4/5;object-position:50% 30%}
+.statement .after{margin-top:48px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+@media (max-width:900px){.statement .grid{grid-template-columns:1fr}.statement .pics{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:4px}.statement .float{position:static;width:auto;border:0}}
+
+/* Ways to train: Fitlab photo panels, side-scrolling */
+.panels{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 8px)/2.15);gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--gut)}
+.panels::-webkit-scrollbar{display:none}
+.panel{position:relative;aspect-ratio:4/5;max-height:86vh;overflow:hidden;scroll-snap-align:start;background:#111;color:#fff;text-decoration:none}
+.panel img{width:100%;height:100%;object-fit:cover}
+.panel::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0))}
+.panel .in{position:absolute;left:24px;right:24px;bottom:24px;z-index:2}
+.panel .for{font-size:15px;font-weight:600;margin-bottom:8px;display:block}
+.panel h3{font:900 clamp(44px,5vw,84px)/.86 var(--display);text-transform:uppercase;margin:0 0 14px}
+.panel .tags{display:flex;gap:6px;flex-wrap:wrap}
+.panel:hover img{transform:scale(1.03)}
+.panel img{transition:transform .6s}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid #000;background:transparent;font-size:20px;cursor:pointer}
+.arrows button:hover{background:#000;color:#fff}
+@media (max-width:900px){.panels{grid-auto-columns:82%}}
+
+/* Method: a real sequence, so it is numbered */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:40px}
+.step{background:var(--paper);padding:28px 24px 32px;min-height:300px;display:flex;flex-direction:column}
+.step .n{font:900 96px/.8 var(--display);color:var(--amber);margin-bottom:auto}
+.step h3{font:900 34px/.92 var(--display);text-transform:uppercase;margin:28px 0 10px}
+.step p{font-size:16px;margin:0;color:var(--stone)}
+.step.first{background:#000;color:#fff}.step.first p{color:#cfd1cb}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* Coaches */
+.coaches{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.coach{position:relative;background:#000;color:#fff;text-decoration:none;overflow:hidden}
+.coach .ph-img,.coach img{aspect-ratio:4/5;width:100%;object-fit:cover;object-position:50% 15%;display:block}
+.ph-img svg{width:100%;height:100%;display:block}
+.coach .meta{padding:16px 16px 20px}
+.coach .meta b{display:block;font:900 30px/.92 var(--display);text-transform:uppercase}
+.coach .meta span{font-size:14px;color:#cfd1cb}
+@media (max-width:1100px){.coaches{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.coaches{grid-template-columns:1fr 1fr}}
+
+/* Reviews: one big quote at a time (Fitlab) */
+.quotes{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start}
+.quote blockquote{margin:0;font:900 clamp(34px,3.8vw,60px)/.95 var(--display);text-transform:uppercase}
+.quote .who{margin-top:20px;font-size:16px}
+.quote-list{display:grid;gap:4px;margin-top:40px;grid-template-columns:repeat(3,1fr)}
+.quote-list figure{margin:0;background:var(--paper);padding:24px}
+.quote-list blockquote{margin:0 0 12px;font-size:17px}
+.quote-list figcaption{font-size:14px;color:var(--stone)}
+@media (max-width:900px){.quotes,.quote-list{grid-template-columns:1fr}}
+
+/* Instagram wall: exact posts, cover + caption as posted */
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.ig a{display:block;text-decoration:none;background:var(--paper)}
+.ig img{aspect-ratio:9/16;width:100%;object-fit:cover}
+.ig .cap{padding:12px 14px 16px;font-size:14px;line-height:1.4;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ig .src{display:block;padding:0 14px 14px;font-size:13px;font-weight:600;color:var(--amber-deep)}
+@media (max-width:900px){.ig{grid-template-columns:1fr 1fr}}
+
+/* Prices */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.price{background:var(--paper);padding:32px 28px;display:flex;flex-direction:column;gap:10px}
+.price.dark{background:#000;color:#fff}
+.price .amt{font:900 72px/.85 var(--display)}
+.price .amt small{font:600 16px/1 var(--body);margin-left:6px}
+.price ul{margin:8px 0 16px;padding-left:20px;font-size:16px}
+.price .btn{margin-top:auto;align-self:flex-start}
+@media (max-width:900px){.prices{grid-template-columns:1fr}}
+
+/* Visit */
+.visit{background:#000;color:#fff}
+.visit .d{color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:40px}
+.facts div{border-top:2px solid var(--amber);padding-top:14px;font-size:17px}
+.facts b{display:block;font:900 26px/1 var(--display);text-transform:uppercase;margin-bottom:6px;color:var(--amber)}
+@media (max-width:900px){.facts{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq details{border-top:2px solid #000;padding:20px 0}
+.faq details:last-child{border-bottom:2px solid #000}
+.faq summary{cursor:pointer;list-style:none;font:900 clamp(26px,2.4vw,36px)/1 var(--display);text-transform:uppercase;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";font-family:var(--body);font-weight:400}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:14px 0 0;color:#222}
+
+/* Closing CTA + footer */
+.closer{padding:clamp(80px,10vw,160px) 0 40px;text-align:left}
+.closer .d{font-size:clamp(64px,13vw,220px)}
+.foot{border-top:2px solid #000;padding:28px 0 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;font-size:15px}
+.foot h4{font:900 22px/1 var(--display);text-transform:uppercase;margin:0 0 10px}
+.foot a{display:block;text-decoration:none;margin:4px 0}
+.foot a:hover{text-decoration:underline}
+@media (max-width:900px){.foot{grid-template-columns:1fr 1fr}}
+
+/* Inner pages */
+.inner main{padding-top:84px}
+.page-hero{padding-top:clamp(40px,6vw,90px);padding-bottom:clamp(40px,5vw,70px)}
+.page-hero .crumb{font-size:15px;font-weight:600;margin-bottom:18px;display:block}
+.page-hero .d{font-size:clamp(60px,11vw,180px)}
+.page-hero .lede{margin-top:28px}
+.band-img{height:min(70vh,640px);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(0,1fr);gap:4px;overflow:hidden}
+.band-img img{width:100%;height:100%;min-height:0;object-fit:cover}
+.list-check{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.list-check li{background:var(--paper);padding:18px 20px 18px 56px;position:relative;font-size:17px}
+.list-check li::before{content:"";position:absolute;left:20px;top:22px;width:18px;height:10px;border-left:3px solid var(--amber);border-bottom:3px solid var(--amber);transform:rotate(-45deg)}
+.facts-box{background:var(--paper);padding:28px;font-size:16px}
+.facts-box dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0}
+.facts-box dt{font-weight:700}
+.facts-box dd{margin:0}
+
+/* Booking form */
+.form{background:var(--paper);padding:clamp(24px,3vw,44px)}
+.form fieldset{border:0;padding:0;margin:0 0 28px}
+.form legend{font:900 28px/1 var(--display);text-transform:uppercase;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;border:2px solid #000;border-radius:999px;padding:10px 16px;font-weight:600;font-size:16px;cursor:pointer}
+.chips input:checked + span{background:#000;color:#fff}
+.chips input:focus-visible + span{outline:3px solid var(--teal);outline-offset:2px}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-weight:600;font-size:16px}
+.field input,.field textarea{font:inherit;padding:14px 16px;border:2px solid #000;border-radius:12px;background:#fff}
+.form .note{font-size:14px;color:var(--stone)}
+.thanks{display:none;background:#000;color:#fff;padding:32px}
+.thanks.show{display:block}
+
+/* Draft notes for Foyshal and Jay: visible only in the preview */
+.draft-note{background:#FFF3D6;border-left:4px solid var(--amber);padding:10px 14px;font-size:14px;margin:12px 0;max-width:70ch}
+
+.mini-quote{margin:28px 0 0;background:var(--paper);padding:24px}
+.mini-quote blockquote{margin:0 0 10px;font-size:18px}
