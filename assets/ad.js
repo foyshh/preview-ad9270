@@ -30,8 +30,8 @@
     if(E.company.value) return; // hidden field only bots fill in
 
     var id=OWL.uuid(), fb=OWL.fb(), s=OWL.src||{};
-    var payload={type:'booking', event_id:id, ref:OWL.ref, letter:OWL.letter, name:name, phone:phoneE164(phone),
-      goal:vals('goal').join(', '), start:vals('start')[0], times:vals('times').join(', '), duo:E.duo.checked?'Yes':'No',
+    var payload={type:'form', event_id:id, ref:OWL.ref, letter:OWL.letter, name:name, phone:phoneE164(phone),
+      goal:vals('goal').join(', '), start:vals('start')[0], times:vals('times').join(', '), who:E.duo.checked?'Me and one other person':'Just me', source:OWL.source,
       message:E.message.value.trim().slice(0,600), secs:Math.round((Date.now()-started)/1000), consent:'Yes', src:s, page:location.href, fbp:fb.fbp, fbc:fb.fbc, ua:navigator.userAgent};
 
     btn.disabled=true; btn.textContent='Sending…'; err('send',false);
@@ -43,7 +43,7 @@
       : Promise.resolve({ok:true, preview:true});
 
     send.then(function(j){
-      W.dataLayer.push({event:'booking_submitted', event_id:id, ref:OWL.ref, source_letter:OWL.letter, goal:payload.goal, start:payload.start,
+      W.dataLayer.push({event:'booking_submitted', event_id:id, ref:OWL.ref, source:OWL.source, source_letter:OWL.letter, goal:payload.goal, start:payload.start,
         user_data:{phone_number:payload.phone}});
       var waUrl='https://wa.me/6581568359?text='+encodeURIComponent('Hi Owlpact, I just booked a free assessment. Ref '+OWL.ref);
       done.querySelector('[data-name]').textContent=name.split(' ')[0];
@@ -53,7 +53,7 @@
       f.hidden=true; done.hidden=false; done.scrollIntoView({block:'start'}); done.querySelector('h2').focus();
     }).catch(function(){
       btn.disabled=false; btn.textContent='Book my free assessment'; err('send',true);
-      var a=f.querySelector('[data-err=send] a'); if(a) a.href='https://wa.me/6581568359?text='+encodeURIComponent('Hi Owlpact, I\'d like a free assessment. I\'m '+name+'. Ref '+OWL.ref);
+      var a=f.querySelector('[data-err=send] a'); if(a) a.href='https://wa.me/6581568359?text='+encodeURIComponent('Hi Owlpact, I\'d like to book a free assessment. I\'m '+name+'. Ref '+OWL.ref);
     });
   });
 })();

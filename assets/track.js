@@ -14,11 +14,14 @@
   function today(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
   function letterOf(s){
     var u=(s.utm_source||'').toLowerCase();
-    if(s.gclid||s.gbraid||s.wbraid||/google|adwords/.test(u)) return 'G';
-    if(s.fbclid||/^(meta|facebook|fb|instagram|ig)$/.test(u)) return 'M';
+    var m=(s.utm_medium||'').toLowerCase();
+    if(s.gclid||s.gbraid||s.wbraid||(u==='google'&&/^(cpc|ppc|paid)/.test(m))) return 'G';
+    if(s.fbclid||/^(meta|facebook|instagram)$/.test(u)) return 'M';
     return 'W';
   }
-  function newRef(L){ var n=''; try{ var a=new Uint32Array(1); crypto.getRandomValues(a); n=String(a[0]%900000+100000); }catch(e){ n=String(Math.floor(Math.random()*900000)+100000); } return 'OWL-'+L+'-'+n; }
+  var ABC='23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // no 0/O or 1/I, easy to read out
+  function newRef(L){ var n=''; for(var i=0;i<4;i++){ var r; try{ var a=new Uint32Array(1); crypto.getRandomValues(a); r=a[0]; }catch(e){ r=Math.floor(Math.random()*1e9); } n+=ABC[r%ABC.length]; } return 'OWL-'+L+'-'+n; }
+  var SOURCE={G:'google_ads',M:'meta_ads',W:'other'};
   function uuid(){ try{ return crypto.randomUUID(); }catch(e){ return 'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); } }
 
   /* 1. Source: a new ad click or UTM visit replaces the old source; otherwise keep what we have */
@@ -38,9 +41,9 @@
   }
 
   /* 2. Helpers other scripts use */
-  var OWL=W.OWL={src:src, ref:src.ref, letter:src.letter, endpoint:ENDPOINT, uuid:uuid,
+  var OWL=W.OWL={src:src, ref:src.ref, letter:src.letter, source:SOURCE[src.letter]||'other', endpoint:ENDPOINT, uuid:uuid,
     fb:function(){ return {fbp:getCookie('_fbp'), fbc:getCookie('_fbc')||(src.fbclid?'fb.1.'+Date.now()+'.'+src.fbclid:'')}; },
-    waText:function(t){ return t.indexOf('Ref OWL-')>-1 ? t : t.replace(/\s+$/,'')+' (Ref '+src.ref+')'; },
+    waText:function(t){ return t.indexOf('Ref OWL-')>-1 ? t : t.replace(/[\s.]+$/,'')+'. Ref '+src.ref; },
     beacon:function(payload){ if(!ENDPOINT) return false; try{ return navigator.sendBeacon(ENDPOINT, JSON.stringify(payload)); }catch(e){ return false; } }
   };
 
@@ -54,8 +57,8 @@
   D.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/6581568359"]'); if(!a) return;
     var id=uuid(), f=OWL.fb();
-    W.dataLayer.push({event:'whatsapp_click', event_id:id, ref:src.ref, source_letter:src.letter, link_text:(a.textContent||'').trim().slice(0,60)});
-    OWL.beacon({type:'whatsapp', event_id:id, ref:src.ref, letter:src.letter, src:src, page:location.href, fbp:f.fbp, fbc:f.fbc, ua:navigator.userAgent});
+    W.dataLayer.push({event:'whatsapp_click', event_id:id, ref:src.ref, source:OWL.source, source_letter:src.letter, link_text:(a.textContent||'').trim().slice(0,60)});
+    OWL.beacon({type:'whatsapp_tap', event_id:id, ref:src.ref, letter:src.letter, source:OWL.source, src:src, page:location.href, fbp:f.fbp, fbc:f.fbc, ua:navigator.userAgent});
   },true);
 
   /* 4. Debug panel: add ?debug=1 to any page */
