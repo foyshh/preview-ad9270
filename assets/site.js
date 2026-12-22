@@ -233,10 +233,10 @@
   var P={
     'pain-and-injury':{t:'12-week programme with Jay',p:'S$1,458 for 12 sessions (about S$122 each)',w:'Jay coaches most of our clients with knee, back and shoulder pain. We start with what you can do comfortably, then build strength.',l:'pain-and-injury.html',n:'Training with pain'},
     'fat-loss':{t:'8-week fat loss with Tariq',p:'S$1,350 for 15 sessions (S$90 each)',w:'Strength training plus a food plan built around what you already eat, with weekly check-ins.',l:'fat-loss.html',n:'Fat loss'},
-    'muscle':{t:'8-week programme with Tariq',p:'S$1,350 for 15 sessions (S$90 each)',w:'Tariq coaches physique and muscle building, with a plan that changes every week as you get stronger.',l:'training.html#personal',n:'Personal training'},
+    'muscle':{t:'8-week programme with Tariq',p:'S$1,350 for 15 sessions (S$90 each)',w:'Tariq coaches physique and muscle building, with a plan that changes every week as you get stronger.',l:'personal-training.html',n:'Personal training'},
     'strength-over-50':{t:'12-week programme with Jay',p:'S$1,458 for 12 sessions (about S$122 each)',w:'Legs, hips, back and balance, at a pace your joints are happy with.',l:'strength-over-50.html',n:'Strength over 50'},
-    'postnatal':{t:'12-week programme with Jay',p:'S$1,458 for 12 sessions (about S$122 each)',w:'Jay is certified in postnatal exercise. We rebuild your core and strength step by step, once your doctor has cleared you.',l:'training.html#postnatal',n:'Postnatal training'},
-    'mobility':{t:'12-week programme with Jay',p:'S$1,458 for 12 sessions (about S$122 each)',w:'Mobility work for stiff shoulders, backs and hips, built into strength sessions so it lasts.',l:'training.html#mobility',n:'Mobility'}
+    'postnatal':{t:'12-week programme with Jay',p:'S$1,458 for 12 sessions (about S$122 each)',w:'Jay is certified in postnatal exercise. We rebuild your core and strength step by step, once your doctor has cleared you.',l:'postnatal-training.html',n:'Postnatal training'},
+    'mobility':{t:'12-week programme with Jay',p:'S$1,458 for 12 sessions (about S$122 each)',w:'Mobility work for stiff shoulders, backs and hips, built into strength sessions so it lasts.',l:'mobility.html',n:'Mobility'}
   };
   function show(k){ i=k; steps.forEach(function(s,j){ s.hidden=j!==k; }); res.hidden=true; back.hidden=k===0; num.textContent=k+1; bar.style.width=(k/steps.length*100)+'%'; var b=steps[k].querySelector('button'); if(b) b.focus(); }
   function result(){
@@ -244,7 +244,7 @@
     var title=duo?'Duo training':g.t, price=duo?'Duo price shared at your free assessment':g.p, why=duo?'Two people, one coach, and a plan for each of you. '+g.w:g.w;
     var url='free-assessment.html?goal='+encodeURIComponent(ans.goal)+(duo?'&for=duo':'')+(ans.start?'&start='+encodeURIComponent(ans.start):'');
     res.innerHTML='<p class="k">We\'d suggest</p><h2 class="h h-m">'+title+'</h2><p class="why">'+why+'</p><p class="pr">'+price+'. Every programme starts with a free 30-minute assessment.</p><div class="row"><a class="btn btn-go" href="'+url+'">Book a free assessment</a><a class="btn" href="'+g.l+'">'+(duo?'About duo training':'More on '+g.n.toLowerCase())+'</a></div>';
-    if(duo) res.querySelector('.row a:last-child').href='training.html#duo';
+    if(duo) res.querySelector('.row a:last-child').href='duo-training.html';
     steps.forEach(function(s){ s.hidden=true; }); res.hidden=false; back.hidden=false; bar.style.width='100%'; num.parentNode.textContent='Your suggestion'; }
   box.addEventListener('click',function(e){ var b=e.target.closest('.qopts button'); if(b){ var k=b.closest('.qs').dataset.k; ans[k]=b.dataset.v; if(i<steps.length-1) show(i+1); else result(); } if(e.target===box) close(); });
   back.addEventListener('click',function(){ if(!res.hidden){ resetStep(); show(steps.length-1); } else if(i>0) show(i-1); });
