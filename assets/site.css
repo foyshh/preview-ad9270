@@ -653,3 +653,6 @@ p{margin:0 0 1em;max-width:62ch}
 @media (max-width:900px){.wall{inset:0}.wall .row{height:50.5svh}}
 @media (max-width:600px){.hero h1 .swap{display:grid;margin:0 auto}}
 .wall img{filter:saturate(.55) brightness(.47) blur(2px)}
+
+.prose h3{font-size:18px;margin:18px 0 6px}
+.post .related{margin:26px 0 0;padding:14px 18px;background:var(--soft,#F1F1EE);border-radius:var(--rad,8px);font-weight:600}
