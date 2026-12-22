@@ -85,7 +85,9 @@
   /* ---------- Loader ---------- */
   var ld=$('#loader');
   if(ld){
+    // Plays on the first visit and on every refresh; clicking between pages skips it.
     var seen=false; try{seen=sessionStorage.getItem('owl_seen')==='1'; sessionStorage.setItem('owl_seen','1')}catch(e){}
+    try{ var nv=performance.getEntriesByType('navigation')[0]; if((nv&&nv.type==='reload')||(!nv&&performance.navigation&&performance.navigation.type===1)) seen=false; }catch(e){}
     var done=function(){ if(ld.classList.contains('out')) return; ld.classList.add('out'); body.classList.remove('lock'); blip('whoosh'); setTimeout(function(){ld.remove()},1000); };
     if(STATIC||reduce){ ld.remove(); }
     else if(seen){ ld.querySelector('canvas').remove(); setTimeout(done,250); }
